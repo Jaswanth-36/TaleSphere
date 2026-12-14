@@ -86,9 +86,7 @@ public class SecurityConfig {
         c.setAllowedMethods(
                 List.of("GET", "POST", "PUT", "DELETE", "OPTIONS")
         );
-        c.setAllowedHeaders(
-                List.of("Authorization", "Content-Type")
-        );
+        c.setAllowedHeaders(List.of("*"));
 
         UrlBasedCorsConfigurationSource s =
                 new UrlBasedCorsConfigurationSource();
