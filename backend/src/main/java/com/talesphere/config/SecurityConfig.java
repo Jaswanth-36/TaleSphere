@@ -82,6 +82,7 @@ public class SecurityConfig {
                 .toList();
 
         config.setAllowedOriginPatterns(allowedOrigins);
+        System.out.println("TALESPHERE CORS ALLOWED ORIGINS: " + allowedOrigins);
         config.setAllowedMethods(
                 List.of("GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS")
         );
