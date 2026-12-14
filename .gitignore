@@ -1,0 +1,25 @@
+# Dependencies and generated output
+node_modules/
+**/node_modules/
+target/
+dist/
+build/
+out/
+*.log
+
+# IDE / OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local secrets and environment files
+.env
+.env.*
+!.env.example
+secrets.properties
+**/secrets.properties
+
+# Java / build output
+*.class
+*.jar
