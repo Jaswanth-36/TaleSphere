@@ -16,6 +16,7 @@ import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
+import java.util.Arrays;
 import java.util.List;
 
 @Configuration
@@ -39,21 +40,14 @@ public class SecurityConfig {
                         s.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
                 )
                 .authorizeHttpRequests(a -> a
-                        // Public health check for UptimeRobot
                         .requestMatchers("/api/health").permitAll()
-
-                        // Public authentication and documentation endpoints
                         .requestMatchers(
                                 "/api/auth/**",
                                 "/swagger-ui/**",
                                 "/swagger-ui.html",
                                 "/v3/api-docs/**"
                         ).permitAll()
-
-                        // Admin endpoints require admin authority
                         .requestMatchers("/api/admin/**").hasAuthority("ROLE_ADMIN")
-
-                        // All remaining endpoints require authentication
                         .anyRequest().authenticated()
                 )
                 .exceptionHandling(e -> e
@@ -80,19 +74,25 @@ public class SecurityConfig {
     CorsConfigurationSource cors(
             @Value("${app.cors.origin}") String origin
     ) {
-        CorsConfiguration c = new CorsConfiguration();
+        CorsConfiguration config = new CorsConfiguration();
 
-        c.setAllowedOrigins(List.of(origin.split(",")));
-        c.setAllowedMethods(
-                List.of("GET", "POST", "PUT", "DELETE", "OPTIONS")
+        List<String> allowedOrigins = Arrays.stream(origin.split(","))
+                .map(String::trim)
+                .filter(value -> !value.isEmpty())
+                .toList();
+
+        config.setAllowedOriginPatterns(allowedOrigins);
+        config.setAllowedMethods(
+                List.of("GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS")
         );
-        c.setAllowedHeaders(List.of("*"));
+        config.setAllowedHeaders(List.of("*"));
+        config.setMaxAge(3600L);
 
-        UrlBasedCorsConfigurationSource s =
+        UrlBasedCorsConfigurationSource source =
                 new UrlBasedCorsConfigurationSource();
 
-        s.registerCorsConfiguration("/**", c);
+        source.registerCorsConfiguration("/**", config);
 
-        return s;
+        return source;
     }
 }
