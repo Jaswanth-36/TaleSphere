@@ -1,4 +1,4 @@
-﻿package com.talesphere.service;
+package com.talesphere.service;
 
 import com.talesphere.exception.ApiException;
 import org.slf4j.Logger;
