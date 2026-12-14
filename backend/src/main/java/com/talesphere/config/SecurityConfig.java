@@ -6,6 +6,7 @@ import com.talesphere.security.RateLimitFilter;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -40,6 +41,7 @@ public class SecurityConfig {
                         s.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
                 )
                 .authorizeHttpRequests(a -> a
+                        .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                         .requestMatchers("/api/health").permitAll()
                         .requestMatchers(
                                 "/api/auth/**",
@@ -81,13 +83,15 @@ public class SecurityConfig {
                 .filter(value -> !value.isEmpty())
                 .toList();
 
-        config.setAllowedOriginPatterns(allowedOrigins);
-        System.out.println("TALESPHERE CORS ALLOWED ORIGINS: " + allowedOrigins);
+        config.setAllowedOrigins(allowedOrigins);
         config.setAllowedMethods(
                 List.of("GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS")
         );
         config.setAllowedHeaders(List.of("*"));
+        config.setAllowCredentials(true);
         config.setMaxAge(3600L);
+
+        System.out.println("TALESPHERE CORS ALLOWED ORIGINS: " + allowedOrigins);
 
         UrlBasedCorsConfigurationSource source =
                 new UrlBasedCorsConfigurationSource();
