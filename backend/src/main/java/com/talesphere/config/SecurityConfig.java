@@ -3,6 +3,7 @@ package com.talesphere.config;
 
 import com.talesphere.security.JwtFilter;
 import com.talesphere.security.RateLimitFilter;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -32,11 +33,12 @@ public class SecurityConfig {
     SecurityFilterChain chain(
             HttpSecurity http,
             JwtFilter jwtFilter,
-            CorsConfigurationSource corsConfigurationSource,
+            @Qualifier("cors") CorsConfigurationSource corsConfigurationSource,
             @Value("${app.ratelimit.max-per-minute}") int maxPerMinute
     ) throws Exception {
 
-        http.csrf(c -> c.disable())
+        http
+                .csrf(c -> c.disable())
                 .cors(cors -> cors.configurationSource(corsConfigurationSource))
                 .sessionManagement(s ->
                         s.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
@@ -73,7 +75,7 @@ public class SecurityConfig {
         return http.build();
     }
 
-    @Bean
+    @Bean("cors")
     CorsConfigurationSource cors(
             @Value("${app.cors.origin}") String origin
     ) {
