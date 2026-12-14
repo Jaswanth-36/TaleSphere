@@ -32,11 +32,12 @@ public class SecurityConfig {
     SecurityFilterChain chain(
             HttpSecurity http,
             JwtFilter jwtFilter,
+            CorsConfigurationSource corsConfigurationSource,
             @Value("${app.ratelimit.max-per-minute}") int maxPerMinute
     ) throws Exception {
 
         http.csrf(c -> c.disable())
-                .cors(c -> {})
+                .cors(cors -> cors.configurationSource(corsConfigurationSource))
                 .sessionManagement(s ->
                         s.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
                 )
