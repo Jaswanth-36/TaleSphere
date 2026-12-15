@@ -1,217 +1,245 @@
-# TaleSphere — A World of Stories & Smiles
+<h1 align="center">
+  <img src="frontend/public/art/logo-stacked.png" alt="TaleSphere logo" width="170" /><br />
+  TaleSphere
+</h1>
 
 <p align="center">
-  <img src="frontend/public/art/logo-nav.png" alt="TaleSphere logo" width="260" />
+  <strong>A World of Stories &amp; Smiles</strong><br />
+  <em>Read · Laugh · Learn · Be Inspired</em><br /><br />
+  A multilingual storytelling platform for reading original stories, discovering quotes and sharing memes in English, Telugu and Hindi.
 </p>
 
 <p align="center">
-  <strong>Read · Laugh · Learn · Be Inspired</strong><br />
-  A multilingual reading platform for stories, quotes, and funny memes.
+  <a href="https://tale-sphere.vercel.app"><strong>Live demo</strong></a> ·
+  <a href="#screenshots">Screenshots</a> ·
+  <a href="#features">Features</a> ·
+  <a href="#getting-started">Getting started</a> ·
+  <a href="#contributing">Contributing</a>
 </p>
 
----
-
-## About the Project
-
-**TaleSphere** brings stories, inspirational quotes, and funny memes together in one reading experience. The application supports **English, Telugu, and Hindi**, allowing readers to browse content and switch the interface/content language.
-
-The platform is designed for readers. Content is provided by the application; regular users do not create or publish stories, quotes, or memes.
-
-## Application Screenshots
-
-> These are screenshots of the TaleSphere application supplied with this project. Put the eight original `.webp` files in a folder named `screenshots` beside this README so the images display on GitHub.
-
-### Home Page
-
 <p align="center">
-  <img src="screenshots/Home.webp" alt="TaleSphere home page" width="100%" />
-</p>
-
-### Language Dashboard
-
-<p align="center">
-  <img src="screenshots/Dashboard.webp" alt="TaleSphere language dashboard" width="100%" />
-</p>
-
-### Stories
-
-<p align="center">
-  <img src="screenshots/stories.webp" alt="TaleSphere stories browsing page" width="100%" />
-</p>
-
-### Quotes
-
-<p align="center">
-  <img src="screenshots/Quotes.webp" alt="TaleSphere quotes browsing page" width="100%" />
-</p>
-
-### Funny Memes
-
-<p align="center">
-  <img src="screenshots/memes.webp" alt="TaleSphere funny memes page" width="100%" />
-</p>
-
-### User Profile
-
-<p align="center">
-  <img src="screenshots/profile.webp" alt="TaleSphere user profile and settings" width="100%" />
-</p>
-
-### Sign In
-
-<p align="center">
-  <img src="screenshots/signin.webp" alt="TaleSphere sign-in page" width="100%" />
-</p>
-
-### Create Account
-
-<p align="center">
-  <img src="screenshots/Signup.webp" alt="TaleSphere account registration page" width="100%" />
+  <img alt="React 18" src="https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=white" />
+  <img alt="Vite" src="https://img.shields.io/badge/Vite-5-646CFF?logo=vite&logoColor=white" />
+  <img alt="Java 21" src="https://img.shields.io/badge/Java-21-ED8B00?logo=openjdk&logoColor=white" />
+  <img alt="Spring Boot" src="https://img.shields.io/badge/Spring%20Boot-REST%20API-6DB33F?logo=springboot&logoColor=white" />
+  <img alt="MySQL" src="https://img.shields.io/badge/MySQL-8-4479A1?logo=mysql&logoColor=white" />
+  <img alt="JWT" src="https://img.shields.io/badge/Auth-JWT-000000?logo=jsonwebtokens&logoColor=white" />
 </p>
 
 ---
 
-## Main Features
+## Overview
 
-- **Three languages:** English, Telugu, and Hindi.
-- **Stories:** Browse and read the available stories, explore categories, and open individual story pages.
-- **Quotes:** Browse quotes by topic and language.
-- **Funny Memes:** Explore the meme collection and filter content by category.
-- **Search and filters:** Find content and sort or filter the available results.
-- **Bookmarks / Library:** Save content and revisit saved items.
-- **Reading experience:** Story reading tools and reading progress support.
-- **User accounts:** Register, sign in, and manage account details.
-- **Profile preferences:** Manage language and account preferences.
-- **Content reporting:** Report content through the available report controls.
-- **Responsive interface:** A bright, storybook-inspired design for the reading experience.
+TaleSphere brings three kinds of content together in one clean, accessible interface:
 
-## Technology Stack
+- **Stories**: original short stories, each with a moral, a cover illustration and an estimated reading time.
+- **Quotes**: short, original quotes grouped by theme.
+- **Memes**: light-hearted, relatable captions with colourful cards.
 
-| Part | Technologies |
+All content is available in **English, Telugu and Hindi**, and the interface itself can be switched between the same three languages. Readers can save favourites, pick up where they left off and choose between a light and a dark theme.
+
+TaleSphere is designed for readers: content is curated and published by administrators, and regular users do not create or publish stories, quotes or memes.
+
+The project is a full-stack application: a **React + Vite** single-page frontend talking to a **Java Spring Boot** REST API backed by **MySQL**.
+
+## Screenshots
+
+### Welcome and authentication
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/landing.png" alt="TaleSphere landing page for visitors with the hero banner and Stories, Quotes and Funny Memes cards" /><br />
+      <sub><b>Landing page</b>: what TaleSphere offers, before signing in</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/home.png" alt="TaleSphere home page for signed-in readers with the library-by-language table" /><br />
+      <sub><b>Home</b>: signed-in feed with the library-by-language overview</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/sign-in.png" alt="TaleSphere sign-in page" /><br />
+      <sub><b>Sign in</b>: email and password with password recovery</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/sign-up.png" alt="TaleSphere account creation page, step 1 of 2" /><br />
+      <sub><b>Create account</b>: two-step sign-up with an emailed verification code</sub>
+    </td>
+  </tr>
+</table>
+
+### Reading and discovering content
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/stories.png" alt="TaleSphere stories page with search, length and sort filters, category chips and story cards with cover art" /><br />
+      <sub><b>Stories</b>: search, filter by length and category, sort, and save for later</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/quotes.png" alt="TaleSphere quotes page showing Hindi quotes on colourful cards with category chips" /><br />
+      <sub><b>Quotes</b>: themed collections, shown here in Hindi</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/memes.png" alt="TaleSphere funny memes page showing Telugu memes on colourful cards" /><br />
+      <sub><b>Funny memes</b>: save, copy or report each card, shown here in Telugu</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/profile.png" alt="TaleSphere profile page with Details, Preferences, Security, My reports and Account tabs" /><br />
+      <sub><b>Profile</b>: personal details, preferences, security and report history</sub>
+    </td>
+  </tr>
+</table>
+
+## Features
+
+**For readers**
+
+- Stories, quotes and memes in **English, Telugu and Hindi**, with a separate setting for the interface language and the content language.
+- Full-text search, category chips, length filter (short / medium / long) and sorting by newest, oldest, most viewed or title.
+- A distraction-free story reader with adjustable text size, background options and a focus mode.
+- Bookmarks for stories, quotes and memes, plus reading progress so a story can be resumed later.
+- Light and dark themes, saved to the user's profile and applied across devices.
+- Quote of the day and a library overview showing how much content exists in each language.
+- Report button on every item so readers can flag inappropriate or incorrect content.
+
+**Accounts and security**
+
+- Email registration with a **one-time verification code** (OTP) that expires and limits retry attempts.
+- **JWT access tokens** with rotating refresh tokens, sign-out from all devices and password change.
+- Password recovery by email.
+- Request **rate limiting** and centralised validation and error handling.
+
+**For administrators**
+
+- Admin dashboard to create, edit, publish and unpublish stories, quotes and memes, with per-language editions.
+- Cover image upload through Cloudinary and a choice of visual filters for story covers.
+- User management, moderation queue for reader reports, like statistics, analytics overview and an audit log.
+
+## Tech Stack
+
+| Layer | Technologies |
 |---|---|
-| Frontend | React 18, Vite, JavaScript, CSS |
-| Backend | Java 21, Spring Boot 3.3.5 |
-| API | Spring Web, REST endpoints |
-| Persistence | Spring Data JPA, Hibernate |
+| Frontend | React 18, React Router, Vite, JavaScript, CSS |
+| Backend | Java 21, Spring Boot 3.3.5, Spring Web, Bean Validation |
+| Data access | Spring Data JPA, Hibernate |
 | Database | MySQL |
-| Authentication and security | Spring Security, JWT |
-| Email | Spring Mail (SMTP configuration) |
+| Security | Spring Security, JWT (JJWT) |
 | API documentation | Springdoc OpenAPI / Swagger UI |
+| Supporting services | Java Mail (SMTP), Cloudinary (optional) |
+| Delivery | Docker (backend image), Vercel (frontend routing configuration) |
 
 ## Project Structure
 
 ```text
-TaleSphere_Project/
-├── backend/                 # Spring Boot application
-│   ├── src/main/java/       # Controllers, services, entities, repositories
-│   ├── src/main/resources/  # Application configuration
-│   └── pom.xml
-├── frontend/                # React + Vite application
-│   ├── public/              # Logo, illustrations, and story cover artwork
-│   ├── src/
-│   │   ├── admin/           # Admin interface components
-│   │   ├── components/      # Shared UI components
-│   │   ├── context/         # Application context
-│   │   ├── pages/           # Home, stories, quotes, memes, profile, etc.
-│   │   └── profile/         # Profile sections
-│   ├── package.json
-│   └── vite.config.js
-├── database/                # Database-related project files
-├── screenshots/             # Original application screenshots for this README
+TaleSphere/
+├── backend/                      # Spring Boot REST API
+│   └── src/main/java/com/talesphere/
+│       ├── config/               # Security configuration and sample-data seeder
+│       ├── controller/           # REST controllers (auth, content, admin, reports, ...)
+│       ├── dto/                  # Request and response models
+│       ├── entity/               # JPA entities
+│       ├── repository/           # Spring Data repositories
+│       ├── security/             # JWT service and request filters
+│       └── service/              # Business logic (auth, OTP, media, reports, ...)
+├── frontend/                     # React + Vite single-page application
+│   ├── public/                   # Artwork and story cover illustrations
+│   └── src/                      # Pages, components, admin and profile screens
+├── database/                     # SQL initialization script
+├── docs/screenshots/             # Images used in this README
+├── Dockerfile                    # Container image for the backend
 └── README.md
 ```
 
-## Requirements
+## Getting Started
 
-Install the following before running the project:
+### Prerequisites
 
-- JDK 21
-- Maven 3.8 or later
-- Node.js and npm
+- JDK 21 (or the version configured in `backend/pom.xml`)
+- Maven 3.8 or later, or the Maven bundled with IntelliJ IDEA
+- Node.js 18+ and npm
 - MySQL Server
 
-## Run the Project Locally
+### 1. Database
 
-### 1. Set Up MySQL
+Create a MySQL database named `talesphere`, or let the application create it on first start. The SQL script in `database/` can be used for manual initialization.
 
-1. Start your MySQL server.
-2. Create a database named `talesphere` (the configured JDBC URL can also create it automatically when the database user has permission).
-3. Configure the database username and password for the backend. Do not place real credentials in source control.
+### 2. Backend
 
-### 2. Configure the Backend
+Provide the configuration through environment variables or a local, untracked `secrets.properties` file. **Never commit real credentials.**
 
-The backend reads configuration from environment variables. The main supported settings include:
+| Variable | Purpose | Default |
+|---|---|---|
+| `DB_URL` | JDBC connection URL | local MySQL, database `talesphere` |
+| `DB_USERNAME`, `DB_PASSWORD` | Database credentials | `root` / none |
+| `JWT_SECRET` | Secret used to sign tokens | none |
+| `CORS_ORIGIN` | Allowed frontend origin | `http://localhost:5173` |
+| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Initial administrator account | `admin@talesphere.com` / none |
+| `MAIL_ENABLED` | Send real verification emails | `false` |
+| `MAIL_USERNAME`, `MAIL_PASSWORD` | SMTP account (use an app password) | none |
+| `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | Image uploads for the admin panel | none |
+| `PORT` | HTTP port | `8080` |
 
-| Variable | Purpose |
-|---|---|
-| `DB_USERNAME` | MySQL username (defaults to `root`) |
-| `DB_PASSWORD` | MySQL password |
-| `JWT_SECRET` | Secret used to sign JWTs; set a strong private value |
-| `CORS_ORIGIN` | Allowed frontend origin (defaults to `http://localhost:5173`) |
-| `MAIL_ENABLED` | Enable or disable email delivery |
-| `MAIL_USERNAME` | SMTP account username |
-| `MAIL_PASSWORD` | SMTP app password / credential |
-| `ADMIN_EMAIL` | Admin account email configuration |
-| `ADMIN_PASSWORD` | Admin account password configuration |
-| `CLOUDINARY_CLOUD_NAME` | Cloudinary cloud name, if media hosting is configured |
-| `CLOUDINARY_API_KEY` | Cloudinary API key |
-| `CLOUDINARY_API_SECRET` | Cloudinary API secret |
-
-From the `backend` directory, start the API:
+Start the API from the `backend/` directory:
 
 ```bash
 mvn spring-boot:run
 ```
 
-The backend uses port `8080` by default. API documentation is provided by Springdoc when the application is running:
+You can also open `backend/` in IntelliJ IDEA and run the Spring Boot application. On the first start the application seeds sample stories, quotes and memes in all three languages.
 
-```text
-http://localhost:8080/swagger-ui/index.html
-```
+The API listens on port `8080`. With the application running, the interactive API documentation is available at <http://localhost:8080/swagger-ui/index.html>.
 
-### 3. Start the Frontend
-
-Open a second terminal and run:
+Run the unit tests with:
 
 ```bash
-cd frontend
+mvn test
+```
+
+### 3. Frontend
+
+From the `frontend/` directory:
+
+```bash
 npm install
 npm run dev
 ```
 
-Open the local Vite URL shown in the terminal (normally `http://localhost:5173`).
+Open the local URL printed by Vite (`http://localhost:5173` by default). In development, requests to `/api` are proxied to `http://localhost:8080`. For a separately hosted API, set `VITE_API_URL` at build time.
+
+To create a production build:
+
+```bash
+npm run build
+```
+
+### Docker (backend)
+
+```bash
+docker build -t talesphere-backend .
+docker run -p 8080:8080 --env-file .env talesphere-backend
+```
+
+## Contributing
+
+1. Keep `main` stable and do not push unfinished work directly to it.
+2. Create a branch for each task, for example `feature/story-bookmarks` or `fix/login-validation`.
+3. Commit small, focused changes with clear messages.
+4. Push your branch and open a Pull Request into `main`.
+5. Ask a teammate to review before merging.
+
+Collaborators can be added under **Settings → Collaborators** in the GitHub repository.
 
 ## Security Notes
 
-- Use a strong, private `JWT_SECRET` outside development.
-- Never commit database passwords, SMTP credentials, API keys, JWT secrets, or personal information.
-- Keep local secret files out of Git.
-- Change any default or development-only credentials before deploying.
-- Use HTTPS and production-grade configuration when hosting the application publicly.
-
-## Screenshots Folder Setup
-
-For the screenshot gallery above to render in GitHub, arrange the supplied image files like this:
-
-```text
-screenshots/
-├── Home.webp
-├── Dashboard.webp
-├── stories.webp
-├── Quotes.webp
-├── memes.webp
-├── profile.webp
-├── signin.webp
-└── Signup.webp
-```
+- Never commit passwords, API keys, JWT secrets, email app passwords or personal data.
+- Keep `.env` files and `secrets.properties` out of Git (both are already listed in `.gitignore`).
+- Rotate any credential that has accidentally been exposed.
+- Do not commit `node_modules/`, build output, IDE workspace files or local logs.
 
 ## Repository
 
-GitHub: [Jaswanth-36](https://github.com/Jaswanth-36)
-
----
-
-<p align="center">
-  <strong>TaleSphere — A World of Stories & Smiles</strong><br />
-  Read • Laugh • Learn • Be Inspired
-</p>
+Source code: <https://github.com/Jaswanth-36/TaleSphere>
