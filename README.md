@@ -1,168 +1,217 @@
-# TaleSphere – A World of Stories & Smiles
-
-TaleSphere is a multilingual storytelling platform that brings stories, quotes, and memes together in one place. It is built with React and Vite on the frontend and Java Spring Boot on the backend, with a MySQL-compatible database.
-
-## Live Application
-
-- **Frontend:** https://tale-sphere.vercel.app
-- **Backend:** https://talesphere-backend.onrender.com
-- **GitHub:** https://github.com/Jaswanth-36/TaleSphere
-
-The frontend is deployed on Vercel, and the Spring Boot API is deployed on Render. The production database is hosted on TiDB Cloud.
-
-## Visual Preview
-
-The images below are the visual assets used by the TaleSphere interface.
+# TaleSphere — A World of Stories & Smiles
 
 <p align="center">
-  <img src="frontend/public/art/hero-banner.jpg" alt="TaleSphere landing-page hero artwork" width="100%" />
+  <img src="frontend/public/art/logo-nav.png" alt="TaleSphere logo" width="260" />
 </p>
 
 <p align="center">
-  <img src="frontend/public/art/auth-scene-sky.jpg" alt="TaleSphere authentication page background artwork" width="49%" />
-  <img src="frontend/public/art/auth-scene-right.jpg" alt="TaleSphere authentication page side artwork" width="49%" />
+  <strong>Read · Laugh · Learn · Be Inspired</strong><br />
+  A multilingual reading platform for stories, quotes, and funny memes.
 </p>
+
+---
+
+## About the Project
+
+**TaleSphere** brings stories, inspirational quotes, and funny memes together in one reading experience. The application supports **English, Telugu, and Hindi**, allowing readers to browse content and switch the interface/content language.
+
+The platform is designed for readers. Content is provided by the application; regular users do not create or publish stories, quotes, or memes.
+
+## Application Screenshots
+
+> These are screenshots of the TaleSphere application supplied with this project. Put the eight original `.webp` files in a folder named `screenshots` beside this README so the images display on GitHub.
+
+### Home Page
 
 <p align="center">
-  <img src="frontend/public/art/logo-stacked.png" alt="TaleSphere logo" width="180" />
+  <img src="screenshots/Home.webp" alt="TaleSphere home page" width="100%" />
 </p>
 
-> These are interface artwork assets, not fabricated browser screenshots.
+### Language Dashboard
 
-## Features
+<p align="center">
+  <img src="screenshots/Dashboard.webp" alt="TaleSphere language dashboard" width="100%" />
+</p>
 
-- Multilingual stories, quotes, and memes.
-- React interface with pages for the home feed, stories, quotes, memes, library, profile, and administration.
-- User registration and login.
-- Email OTP verification using the Brevo transactional email API.
-- Account recovery and password reset flow.
-- Story discovery and reading experience.
-- Bookmarks and user preferences.
-- Spring Boot REST API with JWT-based authentication and Spring Security.
-- MySQL-compatible persistent storage using Spring Data JPA and Hibernate.
-- Optional Cloudinary integration for media storage.
-- Client-side routing configured for direct links and page refreshes on Vercel.
+### Stories
+
+<p align="center">
+  <img src="screenshots/stories.webp" alt="TaleSphere stories browsing page" width="100%" />
+</p>
+
+### Quotes
+
+<p align="center">
+  <img src="screenshots/Quotes.webp" alt="TaleSphere quotes browsing page" width="100%" />
+</p>
+
+### Funny Memes
+
+<p align="center">
+  <img src="screenshots/memes.webp" alt="TaleSphere funny memes page" width="100%" />
+</p>
+
+### User Profile
+
+<p align="center">
+  <img src="screenshots/profile.webp" alt="TaleSphere user profile and settings" width="100%" />
+</p>
+
+### Sign In
+
+<p align="center">
+  <img src="screenshots/signin.webp" alt="TaleSphere sign-in page" width="100%" />
+</p>
+
+### Create Account
+
+<p align="center">
+  <img src="screenshots/Signup.webp" alt="TaleSphere account registration page" width="100%" />
+</p>
+
+---
+
+## Main Features
+
+- **Three languages:** English, Telugu, and Hindi.
+- **Stories:** Browse and read the available stories, explore categories, and open individual story pages.
+- **Quotes:** Browse quotes by topic and language.
+- **Funny Memes:** Explore the meme collection and filter content by category.
+- **Search and filters:** Find content and sort or filter the available results.
+- **Bookmarks / Library:** Save content and revisit saved items.
+- **Reading experience:** Story reading tools and reading progress support.
+- **User accounts:** Register, sign in, and manage account details.
+- **Profile preferences:** Manage language and account preferences.
+- **Content reporting:** Report content through the available report controls.
+- **Responsive interface:** A bright, storybook-inspired design for the reading experience.
 
 ## Technology Stack
 
-| Layer | Technologies |
+| Part | Technologies |
 |---|---|
-| Frontend | React 18, Vite 5, JavaScript, CSS, React Router |
-| Backend | Java 21, Spring Boot 3.3.5, Spring Web |
-| Data access | Spring Data JPA, Hibernate |
-| Database | MySQL / TiDB Cloud |
-| Security | Spring Security, JWT, BCrypt |
-| Email | Brevo transactional email API |
-| Media storage | Cloudinary (optional) |
-| Deployment | Vercel (frontend), Render (backend) |
+| Frontend | React 18, Vite, JavaScript, CSS |
+| Backend | Java 21, Spring Boot 3.3.5 |
+| API | Spring Web, REST endpoints |
+| Persistence | Spring Data JPA, Hibernate |
+| Database | MySQL |
+| Authentication and security | Spring Security, JWT |
+| Email | Spring Mail (SMTP configuration) |
+| API documentation | Springdoc OpenAPI / Swagger UI |
 
 ## Project Structure
 
 ```text
-TaleSphere/
-├── backend/       # Java Spring Boot REST API
-├── frontend/      # React + Vite application
-├── database/      # SQL initialization scripts
+TaleSphere_Project/
+├── backend/                 # Spring Boot application
+│   ├── src/main/java/       # Controllers, services, entities, repositories
+│   ├── src/main/resources/  # Application configuration
+│   └── pom.xml
+├── frontend/                # React + Vite application
+│   ├── public/              # Logo, illustrations, and story cover artwork
+│   ├── src/
+│   │   ├── admin/           # Admin interface components
+│   │   ├── components/      # Shared UI components
+│   │   ├── context/         # Application context
+│   │   ├── pages/           # Home, stories, quotes, memes, profile, etc.
+│   │   └── profile/         # Profile sections
+│   ├── package.json
+│   └── vite.config.js
+├── database/                # Database-related project files
+├── screenshots/             # Original application screenshots for this README
 └── README.md
 ```
 
-## Run Locally
+## Requirements
 
-### Prerequisites
+Install the following before running the project:
 
 - JDK 21
-- Maven, or IntelliJ IDEA with bundled Maven
+- Maven 3.8 or later
 - Node.js and npm
-- MySQL Server (for a local database)
+- MySQL Server
 
-### 1. Database
+## Run the Project Locally
 
-Create a MySQL database named `talesphere`. Apply the SQL initialization script in the `database/` directory if required by your local setup.
+### 1. Set Up MySQL
 
-### 2. Backend configuration
+1. Start your MySQL server.
+2. Create a database named `talesphere` (the configured JDBC URL can also create it automatically when the database user has permission).
+3. Configure the database username and password for the backend. Do not place real credentials in source control.
 
-Configure the following environment variables before starting the backend. Values shown as optional can be left unset when the related integration is not being used.
+### 2. Configure the Backend
+
+The backend reads configuration from environment variables. The main supported settings include:
 
 | Variable | Purpose |
 |---|---|
-| `DB_URL` | JDBC connection URL; defaults to a local `talesphere` database |
-| `DB_USERNAME` | Database username |
-| `DB_PASSWORD` | Database password |
-| `JWT_SECRET` | Secret used to sign JWTs; configure a strong secret |
-| `CORS_ORIGIN` | Allowed frontend origin; defaults to `http://localhost:5173` |
-| `MAIL_ENABLED` | Enables or disables email delivery |
-| `BREVO_API_KEY` | Brevo API key used to send transactional emails |
-| `MAIL_FROM_EMAIL` | Verified sender email address in Brevo |
-| `MAIL_FROM_NAME` | Sender display name; defaults to `TaleSphere` |
-| `ADMIN_EMAIL` | Email address for the initial admin account |
-| `ADMIN_PASSWORD` | Password for the initial admin account |
-| `CLOUDINARY_CLOUD_NAME` | Cloudinary cloud name (optional) |
-| `CLOUDINARY_API_KEY` | Cloudinary API key (optional) |
-| `CLOUDINARY_API_SECRET` | Cloudinary API secret (optional) |
+| `DB_USERNAME` | MySQL username (defaults to `root`) |
+| `DB_PASSWORD` | MySQL password |
+| `JWT_SECRET` | Secret used to sign JWTs; set a strong private value |
+| `CORS_ORIGIN` | Allowed frontend origin (defaults to `http://localhost:5173`) |
+| `MAIL_ENABLED` | Enable or disable email delivery |
+| `MAIL_USERNAME` | SMTP account username |
+| `MAIL_PASSWORD` | SMTP app password / credential |
+| `ADMIN_EMAIL` | Admin account email configuration |
+| `ADMIN_PASSWORD` | Admin account password configuration |
+| `CLOUDINARY_CLOUD_NAME` | Cloudinary cloud name, if media hosting is configured |
+| `CLOUDINARY_API_KEY` | Cloudinary API key |
+| `CLOUDINARY_API_SECRET` | Cloudinary API secret |
 
-Do not put real credentials in this README or commit them to Git. Keep secrets in your local environment or deployment provider's environment-variable settings.
-
-From the `backend/` directory, run:
+From the `backend` directory, start the API:
 
 ```bash
 mvn spring-boot:run
 ```
 
-You can also open the backend project in IntelliJ IDEA and run the Spring Boot application.
+The backend uses port `8080` by default. API documentation is provided by Springdoc when the application is running:
 
-### 3. Frontend
+```text
+http://localhost:8080/swagger-ui/index.html
+```
 
-From the `frontend/` directory, install dependencies and start the Vite development server:
+### 3. Start the Frontend
+
+Open a second terminal and run:
 
 ```bash
+cd frontend
 npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite in the terminal.
-
-To create a production build:
-
-```bash
-npm run build
-```
-
-## Deployment
-
-### Frontend – Vercel
-
-- Deploy the `frontend/` directory as the project root.
-- The repository includes `frontend/vercel.json` with a rewrite rule so client-side routes can be opened directly and refreshed.
-- Production URL: https://tale-sphere.vercel.app
-
-### Backend – Render
-
-- Deploy the Spring Boot application from the `backend/` directory using the project's configured build and start commands.
-- Set the database, JWT, CORS, admin, and email environment variables in the Render service dashboard.
-- Production API base URL: https://talesphere-backend.onrender.com
-
-### Transactional email – Brevo
-
-TaleSphere uses Brevo's transactional email API for verification OTP messages. Configure `MAIL_ENABLED=true`, `BREVO_API_KEY`, `MAIL_FROM_EMAIL`, and optionally `MAIL_FROM_NAME` in the backend deployment environment. The sender address must be verified in Brevo. If Brevo IP authorization is enabled, authorize the backend service's current outbound IP address in Brevo.
-
-## Team Contribution Workflow
-
-1. Keep `main` stable.
-2. Create a separate branch for each task, for example `feature/story-bookmarks` or `fix/login-validation`.
-3. Commit focused changes with clear messages.
-4. Push your branch and open a Pull Request into `main`.
-5. Ask a teammate to review before merging.
-
-Add collaborators through **Settings → Collaborators** in the GitHub repository and grant the access level required for their role.
+Open the local Vite URL shown in the terminal (normally `http://localhost:5173`).
 
 ## Security Notes
 
-- Never commit passwords, API keys, JWT secrets, email credentials, or personal data.
-- Keep local environment files and secret configuration files out of Git.
-- Use strong, unique production secrets and rotate any credential that has been exposed.
-- Do not commit `node_modules/`, build output, IDE workspace files, or local logs.
-- Do not publish OTPs or account credentials in screenshots, issues, or commit messages.
+- Use a strong, private `JWT_SECRET` outside development.
+- Never commit database passwords, SMTP credentials, API keys, JWT secrets, or personal information.
+- Keep local secret files out of Git.
+- Change any default or development-only credentials before deploying.
+- Use HTTPS and production-grade configuration when hosting the application publicly.
+
+## Screenshots Folder Setup
+
+For the screenshot gallery above to render in GitHub, arrange the supplied image files like this:
+
+```text
+screenshots/
+├── Home.webp
+├── Dashboard.webp
+├── stories.webp
+├── Quotes.webp
+├── memes.webp
+├── profile.webp
+├── signin.webp
+└── Signup.webp
+```
 
 ## Repository
 
-https://github.com/Jaswanth-36/TaleSphere
+GitHub: [Jaswanth-36](https://github.com/Jaswanth-36)
+
+---
+
+<p align="center">
+  <strong>TaleSphere — A World of Stories & Smiles</strong><br />
+  Read • Laugh • Learn • Be Inspired
+</p>
